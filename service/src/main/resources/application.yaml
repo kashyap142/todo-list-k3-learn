@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: todo-list-service
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        default_schema: homelab
+    open-in-view: false
+  datasource:
+    url: jdbc:postgresql://localhost:15010/homelab
+    username: homelab
+    password: homelab
+
+  flyway:
+    schemas: homelab
+    default-schema: homelab
+
+logging:
+  level:
+    root: INFO
+    com.todo.list: INFO
+
+server:
+  port: 15001

@@ -1,0 +1,38 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: todo-list-postgres
+    restart: no
+    ports:
+      - "15010:5432"
+    environment:
+      POSTGRES_USER: homelab
+      POSTGRES_PASSWORD: homelab
+      POSTGRES_DB: homelab
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U homelab"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  app:
+    build: ./service
+    container_name: todo-list-app
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/homelab
+    ports:
+      - "15001:15001"
+  web:
+    build: ./frontend
+    container_name: todo-list-web
+    depends_on:
+      - app
+    ports:
+      - "15100:80"
+
+volumes:
+  pgdata:

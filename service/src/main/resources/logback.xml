@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+
+    <!-- One JSON object per line on stdout, so `docker logs` output can be piped to jq or a log collector.
+         Output keys: timestamp, level, thread, class, method, line, message (+ stack_trace on errors). -->
+    <appender name="JSON" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder class="net.logstash.logback.encoder.LogstashEncoder">
+            <!-- needed for the method and line keys; adds a small cost per log call -->
+            <includeCallerData>true</includeCallerData>
+            <timeZone>UTC</timeZone>
+            <!-- class name only, without the package -->
+            <shortenedLoggerNameLength>0</shortenedLoggerNameLength>
+            <fieldNames>
+                <timestamp>timestamp</timestamp>
+                <version>[ignore]</version>
+                <levelValue>[ignore]</levelValue>
+                <thread>thread</thread>
+                <logger>class</logger>
+                <callerClass>[ignore]</callerClass>
+                <callerMethod>method</callerMethod>
+                <callerFile>[ignore]</callerFile>
+                <callerLine>line</callerLine>
+            </fieldNames>
+        </encoder>
+    </appender>
+
+    <root level="INFO">
+        <appender-ref ref="JSON"/>
+    </root>
+
+</configuration>

@@ -2,8 +2,8 @@ name: build-images
 
 on:
   push:
-    branch: [main]
-    workflow_dispatch: 
+    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -28,7 +28,7 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
       - id: meta
-        uses: docker/metadata.action@v5
+        uses: docker/metadata-action@v5
         with:
           images: ghcr.io/${{ github.repository }}/${{ matrix.name }}
           tags: |
@@ -36,9 +36,9 @@ jobs:
             type=raw,value=latest,enable={{is_default_branch}}
       - uses: docker/build-push-action@v6
         with:
-          context: ${{ matrix.content }}
+          context: ${{ matrix.context }}
           push: true
-          tags: ${{ steps.meta.output.tags }}
-          labes: ${{ steps.meta.output.labels }}
+          tags: ${{ steps.meta.outputs.tags }}
+          labes: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
           cache-to: type=gha,mode=max

@@ -7,7 +7,7 @@ on:
 
 permissions:
   content: read
-  package: write
+  packages: write
 
 jobs:
   build:
